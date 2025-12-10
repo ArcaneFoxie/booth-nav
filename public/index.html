@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booth Asset Viewer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <h1>Booth Asset Viewer</h1>
+            <div class="header-controls">
+                <input 
+                    type="text" 
+                    id="directoryInput" 
+                    class="directory-input" 
+                    placeholder="Enter Booth assets directory path..."
+                >
+                <button id="scanButton" class="btn btn-primary">Scan Directory</button>
+                <label class="nsfw-toggle-label">
+                    <input type="checkbox" id="nsfwToggle" class="nsfw-toggle-checkbox">
+                    <span class="nsfw-toggle-text">Show NSFW</span>
+                </label>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content" id="mainContent" style="display: none;">
+            <!-- Sidebar Navigation -->
+            <aside class="sidebar">
+                <nav class="nav-menu">
+                    <button class="nav-item active" data-category="all">
+                        <span class="nav-icon">📦</span>
+                        <span>All Assets</span>
+                        <span class="nav-count" id="countAll">0</span>
+                    </button>
+                    <button class="nav-item" data-category="avatars">
+                        <span class="nav-icon">👤</span>
+                        <span>Avatars</span>
+                        <span class="nav-count" id="countAvatars">0</span>
+                    </button>
+                    <button class="nav-item" data-category="clothing">
+                        <span class="nav-icon">👕</span>
+                        <span>Clothing</span>
+                        <span class="nav-count" id="countClothing">0</span>
+                    </button>
+                    <button class="nav-item" data-category="worlds">
+                        <span class="nav-icon">🌍</span>
+                        <span>Worlds</span>
+                        <span class="nav-count" id="countWorlds">0</span>
+                    </button>
+                    <button class="nav-item" data-category="worldAssets">
+                        <span class="nav-icon">🛠️</span>
+                        <span>World Assets</span>
+                        <span class="nav-count" id="countWorldAssets">0</span>
+                    </button>
+                    <button class="nav-item" data-category="textures">
+                        <span class="nav-icon">🎨</span>
+                        <span>Textures & Materials</span>
+                        <span class="nav-count" id="countTextures">0</span>
+                    </button>
+                    <button class="nav-item" data-category="other">
+                        <span class="nav-icon">📁</span>
+                        <span>Other</span>
+                        <span class="nav-count" id="countOther">0</span>
+                    </button>
+                    <div class="nav-divider"></div>
+                    <button class="nav-item" data-category="favorites">
+                        <span class="nav-icon">⭐</span>
+                        <span>Favorites</span>
+                        <span class="nav-count" id="countFavorites">0</span>
+                    </button>
+                    <button class="nav-item" data-category="hidden">
+                        <span class="nav-icon">🚫</span>
+                        <span>Hidden</span>
+                        <span class="nav-count" id="countHidden">0</span>
+                    </button>
+                    <button class="nav-item" data-category="recent">
+                        <span class="nav-icon">🕒</span>
+                        <span>Recently Viewed</span>
+                        <span class="nav-count" id="countRecent">0</span>
+                    </button>
+                </nav>
+            </aside>
+
+            <!-- Content Area -->
+            <main class="content-area">
+                <!-- Search and Filters -->
+                <div class="toolbar">
+                    <div class="search-container">
+                        <input 
+                            type="text" 
+                            id="searchInput" 
+                            class="search-input" 
+                            placeholder="Search assets..."
+                        >
+                    </div>
+                    <div class="toolbar-controls">
+                        <select id="sortSelect" class="sort-select">
+                            <option value="name-asc">Sort: Name (A-Z)</option>
+                            <option value="name-desc">Sort: Name (Z-A)</option>
+                            <option value="price-asc">Sort: Price (Low-High)</option>
+                            <option value="price-desc">Sort: Price (High-Low)</option>
+                            <option value="shop-asc">Sort: Shop (A-Z)</option>
+                            <option value="date-desc">Sort: Newest First</option>
+                        </select>
+                        <select id="shopFilter" class="shop-filter">
+                            <option value="">All Shops</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- Statistics Dashboard (shown only on "All Assets" page) -->
+                <div class="stats-dashboard" id="statsDashboard" style="display: none;">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-value" id="statTotal">0</div>
+                            <div class="stat-label">Total Assets</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="statTotalValue">¥0</div>
+                            <div class="stat-label">Total Value</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="statShops">0</div>
+                            <div class="stat-label">Unique Shops</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="statFavorites">0</div>
+                            <div class="stat-label">Favorites</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Loading Indicator -->
+                <div id="loadingIndicator" class="loading" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>Scanning directory...</p>
+                </div>
+
+                <!-- Asset Grid -->
+                <div class="asset-grid" id="assetGrid"></div>
+
+                <!-- Empty State -->
+                <div class="empty-state" id="emptyState" style="display: none;">
+                    <p>No assets found. Try adjusting your search or filters.</p>
+                </div>
+            </main>
+        </div>
+
+        <!-- Asset Detail Modal -->
+        <div class="modal" id="assetModal" style="display: none;">
+            <div class="modal-content">
+                <button class="modal-close" id="modalClose">&times;</button>
+                <div class="modal-body" id="modalBody"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,48 @@
+{
+  "name": "booth-nav",
+  "version": "1.0.0",
+  "description": "Booth Asset Viewer - View and organize your Booth assets",
+  "main": "dist/server.js",
+  "bin": "dist/server.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "dev": "nodemon --watch src --ext ts --exec ts-node src/server.ts",
+    "watch": "tsc --watch",
+    "build:exe": "npm run build && pkg . --out-path dist/executables",
+    "build:exe:win": "npm run build && pkg . --targets node18-win-x64 --out-path dist/executables",
+    "build:exe:mac": "npm run build && pkg . --targets node18-macos-x64 --out-path dist/executables",
+    "build:exe:linux": "npm run build && pkg . --targets node18-linux-x64 --out-path dist/executables",
+    "build:exe:all": "npm run build && pkg . --targets node18-win-x64,node18-macos-x64,node18-linux-x64 --out-path dist/executables"
+  },
+  "keywords": ["booth", "assets", "viewer"],
+  "author": "",
+  "license": "MIT",
+  "pkg": {
+    "scripts": [
+      "dist/**/*.js"
+    ],
+    "assets": [
+      "public/**/*"
+    ],
+    "targets": [
+      "node18-win-x64",
+      "node18-macos-x64",
+      "node18-linux-x64"
+    ],
+    "outputPath": "dist/executables"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^20.10.0",
+    "concurrently": "^8.2.2",
+    "nodemon": "^3.0.2",
+    "pkg": "^5.8.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.3"
+  }
+}
+
