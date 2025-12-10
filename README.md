@@ -2,6 +2,12 @@
 
 A local TypeScript web application for viewing, organizing, and managing your Booth.pm assets. Automatically categorizes assets (avatars, clothing, worlds, textures, world assets), matches clothing-to-avatar compatibility, and provides a modern web interface for browsing your collection.
 
+<p float="left">
+  <img width="300" alt="image" src="https://github.com/user-attachments/assets/311f7f39-5ed7-4735-924c-6da0818b7944" />
+  <img width="300" alt="image" src="https://github.com/user-attachments/assets/2c49182c-7601-4ddb-9107-7c4220a6afb6" />
+  <img width="300" alt="image" src="https://github.com/user-attachments/assets/6238c939-797c-406c-9d5f-9cee5379ce9e" />
+</p>
+
 ## Features
 
 - **Automatic Categorization**: Automatically categorizes assets into:
